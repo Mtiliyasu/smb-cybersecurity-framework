@@ -1,0 +1,15 @@
+[Unicode]
+Unicode=yes
+[Version]
+signature="$CHICAGO$"
+revision=1
+[Profile Description]
+Description=SMB Hardened Baseline Windows GPO Template
+
+[System Access]
+MinimumPasswordLength = 14
+PasswordComplexity = 1
+PasswordHistorySize = 24
+LockoutBadCount = 5
+ResetLockoutCount = 30
+LockoutDuration = 30
