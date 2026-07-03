@@ -1,0 +1,13 @@
+# Baseline SMB Firewall Configuration Template
+# Strategy: Default Deny All Inbound, Allow Restricted Outbound
+
+[INBOUND_RULES]
+ALLOW tcp port 80, 443 FROM ANY TO web_server_ip # Public Web Traffic
+ALLOW tcp port 22 FROM admin_subnet TO internal_servers # Restricted SSH
+ALLOW tcp port 1194 FROM ANY TO vpn_gateway # Secure Remote Access
+DENY ALL FROM ANY TO ANY
+
+[OUTBOUND_RULES]
+ALLOW tcp port 80, 443 FROM internal_lan TO ANY # Standard Browsing
+ALLOW udp port 53 FROM internal_lan TO secure_dns # Secure DNS Only
+DENY ALL FROM internal_lan TO ANY
